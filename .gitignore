@@ -1,0 +1,130 @@
+# -----------------------------
+# Git Ignore for Experts_Council Project
+# Language: Python + Jupyter + Data Export Workflow
+# Adjust as needed. Keep raw source data, ignore generated artifacts.
+# -----------------------------
+
+###############################
+# Python bytecode & cache
+###############################
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+*.so
+
+###############################
+# Virtual environments & packaging
+###############################
+.venv/
+venv/
+env/
+ENV/
+.conda/
+*.egg-info/
+.eggs/
+build/
+dist/
+wheelhouse/
+pip-wheel-metadata/
+.pytest_cache/
+.mypy_cache/
+.pyre/
+.dmypy.json
+
+debug.log
+
+###############################
+# Dependency / tooling lock (add if you use them later)
+###############################
+# poetry.lock
+# Pipfile.lock
+
+###############################
+# Jupyter Notebooks
+###############################
+.ipynb_checkpoints/
+# (We keep notebooks like src/tests.ipynb under version control by default)
+
+###############################
+# Data & exports
+###############################
+# Ignore everything in data by default...
+data/*
+# ...but keep canonical input sources explicitly:
+!data/experts_data.csv
+!data/Experts_Council_interest_form_responses.csv
+!data/README.md
+# Ignore generated weekly / HTML / Outlook email export CSVs
+# (Patterns account for earlier naming conventions)
+*experts_emails_*.csv
+*experts_emails_with_html_*.csv
+*experts_emails_outlook_*.csv
+*experts_emails_html_*.csv
+
+###############################
+# Logs / temp / scratch
+###############################
+*.log
+logs/
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+~$*
+
+###############################
+# Coverage / test artifacts
+###############################
+.coverage
+coverage.xml
+htmlcov/
+.tox/
+pytestdebug.log
+
+###############################
+# IDE / Editor settings
+###############################
+.vscode/
+*.code-workspace
+.idea/
+*.iml
+*.sublime-project
+*.sublime-workspace
+
+###############################
+# OS / Shell noise
+###############################
+.DS_Store
+Thumbs.db
+desktop.ini
+
+###############################
+# Environment & secrets (DO NOT COMMIT)
+###############################
+.env
+.env.*
+!.env.example
+*.secret
+*credentials*.*
+.secrets/
+
+###############################
+# Snowflake / Database related (add if created)
+###############################
+# .snowsql/
+
+###############################
+# Misc
+###############################
+# Lock / state files
+*.lock
+
+###############################
+# Notes
+###############################
+# - Raw input data is whitelisted. Add more with !data/<filename>
+# - Generated export CSVs are ignored—remove patterns above if you want to track them.
+# - Provide a sanitized .env.example if you introduce environment variables.
